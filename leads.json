@@ -192,6 +192,44 @@
    "layout": "B",
    "built": 4,
    "added": "2026-12-18"
+  },
+  {
+   "v": 2,
+   "id": "smalltownshinemobiledetail",
+   "name": "Small Town Shine Mobile Detail",
+   "trade": "detailing",
+   "city": "Smithville, TX",
+   "hoods": "Smithville",
+   "address": "",
+   "phone": "(512) 798-2556",
+   "email": "",
+   "stage": 1,
+   "source": "auto",
+   "fee": 200,
+   "retainer": 50,
+   "payments": [],
+   "previewUrl": "https://commandcenter12.github.io/site-previews/small-town-shine-mobile-detail/",
+   "notes": "",
+   "added": "2026-12-21",
+   "pick": "",
+   "layout": "D",
+   "built": 5,
+   "site": {
+    "photos": "0,3,1,5"
+   },
+   "research": {
+    "site": "none",
+    "google": true,
+    "listing": true,
+    "services": "Interior and exterior detailing\nSeat shampooing\nSteam cleaning | including engine bays\nPet hair removal\nStain removal\nBuffing and polishing\nInterior vacuuming",
+    "themes": "Shows up on time or early\nThorough work on the inside and outside\nEasy to schedule and fair pricing",
+    "noReviews": false,
+    "hours": "",
+    "rating": "5.0",
+    "count": "23",
+    "honest": true,
+    "doneAt": "2026-12-21"
+   }
   }
  ]
 }
