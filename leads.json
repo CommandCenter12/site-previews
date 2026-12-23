@@ -230,6 +230,120 @@
     "honest": true,
     "doneAt": "2026-12-21"
    }
+  },
+  {
+   "v": 2,
+   "id": "theelectricguy",
+   "name": "The Electric Guy",
+   "trade": "electrical",
+   "city": "Victoria, TX",
+   "hoods": "Victoria",
+   "address": "",
+   "phone": "(361) 571-4387",
+   "email": "",
+   "stage": 1,
+   "source": "auto",
+   "fee": 200,
+   "retainer": 50,
+   "payments": [],
+   "previewUrl": "https://commandcenter12.github.io/site-previews/the-electric-guy/",
+   "notes": "",
+   "added": "2026-12-23",
+   "pick": "",
+   "layout": "A",
+   "built": 6,
+   "site": {
+    "photos": "1,3,5,6"
+   },
+   "research": {
+    "site": "none",
+    "google": true,
+    "listing": true,
+    "services": "Light fixture replacement\nOutdoor lighting\nSecurity light installation\nGenerator installation\nPatio electrical hookups\nHome electrical repairs",
+    "themes": "Shows up promptly\nPolite and professional\nCleans up when the job is done",
+    "noReviews": false,
+    "hours": "Mon to Fri, 8 AM to 5 PM\nSat and Sun, closed",
+    "rating": "5.0",
+    "count": "18",
+    "honest": true,
+    "doneAt": "2026-12-23"
+   }
+  },
+  {
+   "v": 2,
+   "id": "garciaspaintingandremodeling",
+   "name": "Garcia's Painting and Remodeling",
+   "trade": "painting",
+   "city": "Victoria, TX",
+   "hoods": "Victoria",
+   "address": "",
+   "phone": "(361) 212-3902",
+   "email": "",
+   "stage": 1,
+   "source": "auto",
+   "fee": 200,
+   "retainer": 50,
+   "payments": [],
+   "previewUrl": "https://commandcenter12.github.io/site-previews/garcias-painting-and-remodeling/",
+   "notes": "",
+   "added": "2026-12-23",
+   "pick": "",
+   "layout": "C",
+   "built": 7,
+   "site": {
+    "photos": "0,3,4,7"
+   },
+   "research": {
+    "site": "none",
+    "google": true,
+    "listing": true,
+    "services": "Interior painting\nExterior painting\nCeiling and drywall repair\nWallpaper removal and texturing\nDoor replacement\nShower tile work",
+    "themes": "Quick to call back and quote\nFinishes in a timely manner\nPolite, professional crew",
+    "noReviews": false,
+    "hours": "",
+    "rating": "4.6",
+    "count": "45",
+    "honest": true,
+    "doneAt": "2026-12-23"
+   }
+  },
+  {
+   "v": 2,
+   "id": "americanconstruction",
+   "name": "American Construction",
+   "trade": "hvac",
+   "city": "Port Lavaca, TX",
+   "hoods": "Port Lavaca",
+   "address": "124 S Virginia St, Port Lavaca, TX 77979",
+   "phone": "(361) 920-7992",
+   "email": "",
+   "stage": 1,
+   "source": "auto",
+   "fee": 200,
+   "retainer": 50,
+   "payments": [],
+   "previewUrl": "https://commandcenter12.github.io/site-previews/american-construction/",
+   "notes": "",
+   "added": "2026-12-23",
+   "pick": "",
+   "layout": "B",
+   "built": 8,
+   "site": {
+    "photos": "1,3,7,5"
+   },
+   "research": {
+    "site": "none",
+    "google": true,
+    "listing": true,
+    "services": "AC repair\nAC and heating installation\nHeater service\nWater heater repair\nRemodeling\nConcrete work",
+    "themes": "Friendly, respectful staff\nQuick to respond\nHonest and professional",
+    "noReviews": false,
+    "hours": "Mon to Sat, 8 AM to 6 PM\nSun, closed",
+    "rating": "5.0",
+    "count": "32",
+    "honest": true,
+    "doneAt": "2026-12-23"
+   }
   }
  ]
 }
