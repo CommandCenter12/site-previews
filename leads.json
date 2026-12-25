@@ -344,6 +344,44 @@
     "honest": true,
     "doneAt": "2026-12-23"
    }
+  },
+  {
+   "v": 2,
+   "id": "perfectionsautodetail",
+   "name": "Perfections Auto Detail",
+   "trade": "detailing",
+   "city": "Palestine, TX",
+   "hoods": "Palestine",
+   "address": "",
+   "phone": "(903) 948-3048",
+   "email": "",
+   "stage": 1,
+   "source": "auto",
+   "fee": 200,
+   "retainer": 50,
+   "payments": [],
+   "previewUrl": "https://commandcenter12.github.io/site-previews/perfections-auto-detail/",
+   "notes": "",
+   "added": "2026-12-25",
+   "pick": "",
+   "layout": "D",
+   "built": 9,
+   "site": {
+    "photos": "5,2,3,1"
+   },
+   "research": {
+    "site": "none",
+    "google": true,
+    "listing": true,
+    "services": "Auto detailing | Inside and out\nFull body wash\nInterior vacuuming\nPressure washing",
+    "themes": "",
+    "noReviews": true,
+    "hours": "",
+    "rating": "4.4",
+    "count": "14",
+    "honest": true,
+    "doneAt": "2026-12-25"
+   }
   }
  ]
 }
