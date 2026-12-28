@@ -382,6 +382,82 @@
     "honest": true,
     "doneAt": "2026-12-25"
    }
+  },
+  {
+   "v": 2,
+   "id": "precisioncleaningservices",
+   "name": "Precision Cleaning Services",
+   "trade": "cleaning",
+   "city": "Corsicana, TX",
+   "hoods": "Corsicana, Cedar Creek Lake",
+   "address": "",
+   "phone": "(940) 390-7606",
+   "email": "",
+   "stage": 1,
+   "source": "auto",
+   "fee": 200,
+   "retainer": 50,
+   "payments": [],
+   "previewUrl": "https://commandcenter12.github.io/site-previews/precision-cleaning-services/",
+   "notes": "",
+   "added": "2026-12-28",
+   "pick": "",
+   "layout": "A",
+   "built": 10,
+   "site": {
+    "photos": "0,6,1,5"
+   },
+   "research": {
+    "site": "none",
+    "google": true,
+    "listing": true,
+    "services": "House cleaning\nDeep cleaning | Before a home sale or after a move\nVacation rental cleaning | Between guest stays\nCommercial cleaning",
+    "themes": "Reliable and on time\nThorough work\nKeeps you informed",
+    "noReviews": false,
+    "hours": "Mon to Thu, 8 AM to 6 PM\nFri, 8 AM to 4 PM",
+    "rating": "4.8",
+    "count": "34",
+    "honest": true,
+    "doneAt": "2026-12-28"
+   }
+  },
+  {
+   "v": 2,
+   "id": "kesslercleaningservices",
+   "name": "Kessler Cleaning Services",
+   "trade": "cleaning",
+   "city": "Gainesville, TX",
+   "hoods": "Gainesville",
+   "address": "700 S Lindsay St, Gainesville, TX 76240",
+   "phone": "(940) 665-4556",
+   "email": "",
+   "stage": 1,
+   "source": "auto",
+   "fee": 200,
+   "retainer": 50,
+   "payments": [],
+   "previewUrl": "https://commandcenter12.github.io/site-previews/kessler-cleaning-services/",
+   "notes": "",
+   "added": "2026-12-28",
+   "pick": "",
+   "layout": "C",
+   "built": 11,
+   "site": {
+    "photos": "4,2,7"
+   },
+   "research": {
+    "site": "none",
+    "google": true,
+    "listing": true,
+    "services": "Carpet cleaning | Including steam cleaning\nUpholstery cleaning | Couches and sectionals\nTile floor cleaning\nPressure washing | Porches and siding",
+    "themes": "Friendly and professional\nFair prices\nWorks around your schedule",
+    "noReviews": false,
+    "hours": "",
+    "rating": "4.6",
+    "count": "13",
+    "honest": true,
+    "doneAt": "2026-12-28"
+   }
   }
  ]
 }
