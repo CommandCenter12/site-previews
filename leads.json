@@ -458,6 +458,82 @@
     "honest": true,
     "doneAt": "2026-12-28"
    }
+  },
+  {
+   "v": 2,
+   "id": "goodeplumbing",
+   "name": "Goode Plumbing",
+   "trade": "plumbing",
+   "city": "Brownwood, TX",
+   "hoods": "Brownwood",
+   "address": "175 Roberts Ln, Brownwood, TX 76802",
+   "phone": "(325) 203-3535",
+   "email": "",
+   "stage": 1,
+   "source": "auto",
+   "fee": 200,
+   "retainer": 50,
+   "payments": [],
+   "previewUrl": "https://commandcenter12.github.io/site-previews/goode-plumbing/",
+   "notes": "",
+   "added": "2026-12-30",
+   "pick": "",
+   "layout": "B",
+   "built": 12,
+   "site": {
+    "photos": "3,1,0,6"
+   },
+   "research": {
+    "site": "none",
+    "google": true,
+    "listing": true,
+    "services": "Water heater installation\nShower installation\nToilet installation\nFaucet installation\nPropane line installation | For stoves and heaters",
+    "themes": "Professional, easy to work with\nPrompt scheduling and timely work",
+    "noReviews": false,
+    "hours": "",
+    "rating": "5.0",
+    "count": "6",
+    "honest": true,
+    "doneAt": "2026-12-30"
+   }
+  },
+  {
+   "v": 2,
+   "id": "crosstimbersplumbing",
+   "name": "Cross Timbers Plumbing",
+   "trade": "plumbing",
+   "city": "Stephenville, TX",
+   "hoods": "Stephenville",
+   "address": "195 W Oak St, Stephenville, TX 76401",
+   "phone": "(254) 965-4086",
+   "email": "",
+   "stage": 1,
+   "source": "auto",
+   "fee": 200,
+   "retainer": 50,
+   "payments": [],
+   "previewUrl": "https://commandcenter12.github.io/site-previews/cross-timbers-plumbing/",
+   "notes": "",
+   "added": "2026-12-30",
+   "pick": "",
+   "layout": "D",
+   "built": 13,
+   "site": {
+    "photos": "0,1,2,5"
+   },
+   "research": {
+    "site": "none",
+    "google": true,
+    "listing": true,
+    "services": "Water heaters\nSlab leak detection and repair\nSewer installation\nWater and gas lines\nDrain cleaning\nToilet repair\nShower repair\nGarbage disposals",
+    "themes": "Quick to get the job done",
+    "noReviews": false,
+    "hours": "Mon to Fri, 8 AM to 5 PM",
+    "rating": "4.6",
+    "count": "7",
+    "honest": true,
+    "doneAt": "2026-12-30"
+   }
   }
  ]
 }
