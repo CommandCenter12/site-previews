@@ -10,8 +10,9 @@
 /* ===== EDIT THIS BLOCK ONLY. Confirm every value with the owner before launch ===== */
 const PREVIEW_MODE = true;            // false removes the banner and all sample content
 const GOOGLE_MAPS_API_KEY = "";       // Maps Embed API key, restricted to the final domain
-const WEBHOOK_URL = "";               // receives quote requests as a form POST
+const WEBHOOK_URL = "";               // receives quote requests as a form POST. Empty: the form texts the business number
 const SITE = {
+  "name": "Tx Star Roofing & Gutters",
   "phone": "(940) 745-7828",
   "legalName": "Tx Star Roofing & Gutters, LLC",
   "address": "",
@@ -130,9 +131,9 @@ dialog{margin:auto;border:0;border-radius:20px;background:var(--card);color:var(
 <div class="f full"><label for="notes">Anything else? <small>(optional)</small></label><textarea id="notes" name="notes" maxlength="1500"></textarea></div>
 <div class="trap" aria-hidden="true"><label>Leave empty <input name="company_url" tabindex="-1" autocomplete="off"></label></div>
 <div class="ck full"><input type="checkbox" id="consent" name="consent" value="yes"><label for="consent">You can call and text me about this request. Message and data rates may apply. Reply STOP to end texts. Optional, and not a condition of purchase.</label></div>
-<div class="full"><button class="cta" id="send">Send request</button><p class="e" id="fail" role="alert" style="margin-top:12px"></p></div>
+<div class="full"><button class="cta" id="send">Send request</button><p class="mute" id="how-sent" style="font-size:15px;margin-top:10px"></p><p class="e" id="fail" role="alert" style="margin-top:12px"></p></div>
 </form>
-<div id="done" tabindex="-1" hidden><h3 id="done-h"></h3><p id="done-p"></p><button class="plain" id="again">Send another request</button></div>
+<div id="done" tabindex="-1" hidden><h3 id="done-h"></h3><p id="done-p"></p><div class="acts"><button class="plain" id="copy" hidden>Copy my details</button><button class="plain" id="again">Edit or start again</button></div></div>
 </div></div></section>
 </main>
 
@@ -150,7 +151,8 @@ dialog{margin:auto;border:0;border-radius:20px;background:var(--card);color:var(
 <dialog id="terms" aria-labelledby="h-terms"><div class="dh"><h2 id="h-terms">Terms of Use</h2><button class="plain" data-close>Close</button></div><div class="t"><p>This website gives general information about our services. Sending a request does not create a contract.</p><p>Prices, scope and timing are only agreed in a written estimate accepted by both sides.</p></div></dialog>
 <dialog id="access" aria-labelledby="h-access"><div class="dh"><h2 id="h-access">Accessibility</h2><button class="plain" data-close>Close</button></div><div class="t"><p>We want everyone to be able to use this website, including people using a keyboard or a screen reader.</p><p>If something doesn't work for you, <span class="how"></span>, and we will help you another way.</p></div></dialog>
 <script>
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],NUM=SITE.phone;
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],NUM=SITE.phone,TEL='+1'+NUM.replace(/\D/g,'').slice(-10);
+const canText=navigator.maxTouchPoints>0&&!matchMedia('(hover:hover) and (pointer:fine)').matches;let request='';
 if(!PREVIEW_MODE)$$('[data-preview]').forEach(e=>e.remove());
 $$('[data-fill]').forEach(e=>{const v=SITE[e.dataset.fill];if(v)e.textContent=(e.dataset.label||'')+v;else e.remove()});
 $$('.how').forEach(e=>e.textContent='call '+NUM+(SITE.email?' or email '+SITE.email:''));
@@ -189,16 +191,23 @@ const say=(k,m)=>{$('#e-'+k).textContent=m;if(m)$('#'+k).setAttribute('aria-inva
 const test=k=>say(k,checks[k]($('#'+k).value));
 for(const k in checks){$('#'+k).addEventListener('input',()=>{if($('#e-'+k).textContent)test(k)});$('#'+k).addEventListener('blur',()=>{if($('#'+k).value)test(k)})}
 function reset(){$('#done').hidden=true;$('#form').hidden=false;$('#fail').textContent=''}
+$('#copy').onclick=async()=>tip(await copyText(request)?'Details copied':'Could not copy. Call '+NUM);
+if(canText&&(PREVIEW_MODE||!WEBHOOK_URL))$('#how-sent').textContent='This opens a text to '+NUM+' with your details filled in.';
 $('#again').onclick=()=>{reset();$('#service').focus()};
-function finish(title,text){$('#done-h').textContent=title;$('#done-p').textContent=text;$('#form').hidden=true;$('#form').reset();$('#done').hidden=false;$('#done').focus({preventScroll:true});$('.box').scrollIntoView({block:'center'})}
+function finish(title,text,keep){$('#done-h').textContent=title;$('#done-p').textContent=text;$('#copy').hidden=!keep;$('#form').hidden=true;if(!keep)$('#form').reset();$('#done').hidden=false;$('#done').focus({preventScroll:true});$('.box').scrollIntoView({block:'center'})}
 $('#form').addEventListener('submit',async e=>{
   e.preventDefault();$('#fail').textContent='';
   const bad=Object.keys(checks).filter(k=>!test(k));if(bad.length){$('#'+bad[0]).focus();return}
   const data=new FormData(e.target);if(data.get('company_url'))return;data.delete('company_url');
   const first=data.get('name').trim().split(/\s+/)[0];
-  if(PREVIEW_MODE){finish('Thanks, '+first+'.','This is a draft preview, so nothing was sent. On the finished site, your request would go to the business.');return}
   const fail='Your request did not send. Please call '+NUM+'.';
-  if(!WEBHOOK_URL){$('#fail').textContent=fail;return}
+  /* Until WEBHOOK_URL is set, the request goes to the business's own number as a text the customer sends */
+  if(PREVIEW_MODE||!WEBHOOK_URL){
+    request=['Hi '+SITE.name+', I would like a quote.','Service: '+data.get('service'),'Name: '+data.get('name').trim(),'Phone: '+data.get('phone').trim(),'Address or ZIP: '+data.get('address').trim(),
+      data.get('notes').trim()&&'Notes: '+data.get('notes').trim(),data.get('consent')&&'You can call or text me about this.'].filter(Boolean).join('\n');
+    if(canText){const a=document.createElement('a');a.href='sms:'+TEL+'?&body='+encodeURIComponent(request);a.click();finish('One more tap, '+first+'.','Your text to '+NUM+' is filled in. Tap send in your messages app. If it did not open, call '+NUM+'.',true)}
+    else finish('Call to finish, '+first+'.','This computer may not be able to send texts. Call '+NUM+', or copy your details and text them from your phone.',true);
+    return}
   data.set('consent',data.get('consent')?'yes':'no');data.set('sent_at',new Date().toISOString());
   const b=$('#send');b.disabled=true;b.textContent='Sending';
   try{const r=await fetch(WEBHOOK_URL,{method:'POST',body:new URLSearchParams(data)});if(!r.ok)throw 0;finish('Thanks, '+first+'.','We got your request. To add anything, call '+NUM+'.')}
