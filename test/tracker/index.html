@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Outreach</title>
+<meta name="robots" content="noindex"><meta name="theme-color" content="#FAF9F6">
+<style>
+:root{--bg:#FAF9F6;--card:#FFFFFF;--ink:#111111;--mute:#52525B;--line:#E4E2DC;--accent:#166534}
+*{box-sizing:border-box;margin:0}
+body{font:16px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+main{max-width:1160px;margin:auto;padding:48px 24px 80px}
+h1{font-size:34px;font-weight:600;letter-spacing:-.03em;line-height:1.15}
+#status{color:var(--mute);margin:6px 0 28px}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.head,.item{display:grid;grid-template-columns:1.5fr 1.1fr 1.5fr .9fr 1.7fr 92px;gap:20px;align-items:center}
+.head{padding:0 20px 10px;color:var(--mute);font-size:13px}
+ul{list-style:none;padding:0;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.item{padding:16px 20px}.item+.item{border-top:1px solid var(--line)}
+.name{font-weight:600}.city{color:var(--mute)}
+.phone{display:flex;align-items:center;gap:10px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.phone a{font-weight:500;text-underline-offset:3px}
+button,textarea{font:inherit;color:inherit}
+.copy{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:5px 10px;font-size:14px;cursor:pointer;min-height:34px}.copy:hover{border-color:var(--ink)}
+textarea{width:100%;min-height:42px;height:42px;resize:vertical;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:8px 10px;font-size:15px}
+.switch{justify-self:start;width:48px;height:28px;border-radius:14px;border:1px solid #8A8A90;background:#8A8A90;position:relative;cursor:pointer;padding:0}
+.switch:before{content:"";position:absolute;top:2px;left:2px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .15s}
+.switch[aria-checked=true]{background:var(--accent);border-color:var(--accent)}.switch[aria-checked=true]:before{transform:translateX(20px)}
+.lab{display:none}
+#stale{color:var(--mute);margin:-20px 0 12px}#retry{margin-bottom:20px}
+#old{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 20px;margin-bottom:24px}#old[hidden]{display:none}
+@media(max-width:960px){main{padding:28px 16px 60px}.head{display:none}.item{grid-template-columns:1fr auto;gap:10px 16px;padding:18px 16px}
+.name,.city,.phone,.note{grid-column:1/-1}.city{margin-top:-8px}.ok{display:flex;gap:10px;align-items:center}.lab{display:inline;color:var(--mute);font-size:14px}.copy{min-height:44px;padding:5px 14px}.phone a,.link{padding:9px 0}}
+@media(prefers-reduced-motion:reduce){.switch:before{transition:none}}
+</style>
+</head>
+<body>
+<main>
+  <h1>Outreach</h1>
+  <p id="status" role="status"></p>
+  <p id="stale" hidden>The live list did not load. This copy is from Jan 1, 2027.</p>
+  <button class="copy" id="retry" hidden>Try again</button>
+  <div id="old" hidden><span>This browser still has payments or notes from the old app.</span><button class="copy" id="oldget">Download them</button></div>
+  <div class="head" aria-hidden="true"><span>Business</span><span>City, state</span><span>Phone</span><span>Preview</span><span>Notes</span><span>Approved</span></div>
+  <ul id="list"></ul>
+</main>
+<script>
+/* Businesses come from the shared list. Notes and approvals stay in this browser only. */
+const FEED='https://commandcenter12.github.io/site-previews/leads.json', KEY='outreach.v1', APPROVER='Mohammad Boukeileh';
+const $=s=>document.querySelector(s);
+let mine={};try{mine=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+let leads=[];
+const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
+const https=u=>/^https:\/\//i.test(u||'')?u:'';
+function keep(id,patch){
+  mine[id]={...mine[id],...patch};
+  try{localStorage.setItem(KEY,JSON.stringify(mine))}catch(e){$('#status').textContent='Could not save. Browser storage is full or blocked.';return}
+  count();
+}
+const count=()=>{$('#status').textContent=`${leads.length} businesses, ${leads.filter(l=>mine[l.id]?.approved).length} approved`};
+const copyText=async s=>{try{await navigator.clipboard.writeText(s);return true}catch(e){const a=document.createElement('textarea');a.value=s;a.style.cssText='position:fixed;opacity:0';document.body.append(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(x){}a.remove();return ok}};
+function row(l){
+  const m=mine[l.id]||{},li=el('li','item'),digits=String(l.phone||'').replace(/\D/g,'');
+  const phone=el('div','phone'),call=el('a','',l.phone),copy=el('button','copy','Copy');
+  call.href='tel:+1'+digits;copy.type='button';copy.setAttribute('aria-label','Copy phone number for '+l.name);
+  copy.onclick=async()=>{copy.textContent=await copyText(l.phone)?'Copied':'Copy failed';setTimeout(()=>copy.textContent='Copy',1500)};
+  phone.append(call,copy);
+  let prev=el('span','link','None');
+  if(https(l.previewUrl)){prev=el('a','link','Open preview');prev.href=l.previewUrl;prev.target='_blank';prev.rel='noopener';prev.setAttribute('aria-label','Open preview for '+l.name)}
+  const note=el('div','note'),ta=el('textarea');ta.value=m.notes||'';ta.setAttribute('aria-label','Notes for '+l.name);ta.placeholder='Add a note';ta.oninput=()=>keep(l.id,{notes:ta.value});note.append(ta);
+  const ok=el('div','ok'),sw=el('button','switch');sw.type='button';sw.setAttribute('role','switch');sw.setAttribute('aria-checked',String(!!m.approved));
+  sw.setAttribute('aria-label',`${APPROVER} approves ${l.name}`);sw.title='Approval by '+APPROVER;
+  sw.onclick=()=>{const on=sw.getAttribute('aria-checked')!=='true';sw.setAttribute('aria-checked',String(on));keep(l.id,{approved:on})};
+  ok.append(el('span','lab','Approved'),sw);
+  li.append(el('div','name',l.name),el('div','city',l.city),phone,prev,note,ok);return li;
+}
+/* A saved copy shows at once, so the page still works offline. The live list then replaces it. */
+const SAVED=[{"id": "fourseasonsprecisionlawncare", "name": "Four Seasons Precision Lawn Care", "city": "Seguin, TX", "phone": "(830) 386-9302", "previewUrl": "https://commandcenter12.github.io/site-previews/four-seasons-precision-lawn-care/"}, {"id": "reneslawncare", "name": "Rene’s Lawn Care", "city": "Seguin, TX", "phone": "(830) 556-5432", "previewUrl": "https://commandcenter12.github.io/site-previews/renes-lawn-care/"}, {"id": "dbmlandscape", "name": "DBM Landscape", "city": "Seguin, TX", "phone": "(210) 304-9314", "previewUrl": "https://commandcenter12.github.io/site-previews/dbm-landscape/"}, {"id": "cowanplumbing", "name": "Cowan Plumbing", "city": "Lockhart, TX", "phone": "(512) 995-1021", "previewUrl": "https://commandcenter12.github.io/site-previews/cowan-plumbing/"}, {"id": "smalltownshinemobiledetail", "name": "Small Town Shine Mobile Detail", "city": "Smithville, TX", "phone": "(512) 798-2556", "previewUrl": "https://commandcenter12.github.io/site-previews/small-town-shine-mobile-detail/"}, {"id": "theelectricguy", "name": "The Electric Guy", "city": "Victoria, TX", "phone": "(361) 571-4387", "previewUrl": "https://commandcenter12.github.io/site-previews/the-electric-guy/"}, {"id": "garciaspaintingandremodeling", "name": "Garcia's Painting and Remodeling", "city": "Victoria, TX", "phone": "(361) 212-3902", "previewUrl": "https://commandcenter12.github.io/site-previews/garcias-painting-and-remodeling/"}, {"id": "americanconstruction", "name": "American Construction", "city": "Port Lavaca, TX", "phone": "(361) 920-7992", "previewUrl": "https://commandcenter12.github.io/site-previews/american-construction/"}, {"id": "perfectionsautodetail", "name": "Perfections Auto Detail", "city": "Palestine, TX", "phone": "(903) 948-3048", "previewUrl": "https://commandcenter12.github.io/site-previews/perfections-auto-detail/"}, {"id": "precisioncleaningservices", "name": "Precision Cleaning Services", "city": "Corsicana, TX", "phone": "(940) 390-7606", "previewUrl": "https://commandcenter12.github.io/site-previews/precision-cleaning-services/"}, {"id": "kesslercleaningservices", "name": "Kessler Cleaning Services", "city": "Gainesville, TX", "phone": "(940) 665-4556", "previewUrl": "https://commandcenter12.github.io/site-previews/kessler-cleaning-services/"}, {"id": "goodeplumbing", "name": "Goode Plumbing", "city": "Brownwood, TX", "phone": "(325) 203-3535", "previewUrl": "https://commandcenter12.github.io/site-previews/goode-plumbing/"}, {"id": "crosstimbersplumbing", "name": "Cross Timbers Plumbing", "city": "Stephenville, TX", "phone": "(254) 965-4086", "previewUrl": "https://commandcenter12.github.io/site-previews/cross-timbers-plumbing/"}, {"id": "txstarroofingandgutters", "name": "Tx Star Roofing & Gutters", "city": "Mineral Wells, TX", "phone": "(940) 745-7828", "previewUrl": "https://commandcenter12.github.io/site-previews/tx-star-roofing-and-gutters/"}, {"id": "reselectric", "name": "RES Electric", "city": "Paris, TX", "phone": "(903) 495-9883", "previewUrl": "https://commandcenter12.github.io/site-previews/res-electric/"}, {"id": "moseleyelectric", "name": "Moseley Electric", "city": "Kerrville, TX", "phone": "(830) 928-5015", "previewUrl": "https://commandcenter12.github.io/site-previews/moseley-electric/"}];
+const show=list=>{leads=list.filter(l=>l&&l.id&&l.name).reverse();$('#list').replaceChildren(...leads.map(row));count()};
+async function load(){
+  $('#retry').hidden=$('#stale').hidden=true;
+  try{const r=await fetch(FEED,{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();
+    if(JSON.stringify(j.leads.map(l=>[l.id,l.phone,l.previewUrl]))!==JSON.stringify(SAVED.map(l=>[l.id,l.phone,l.previewUrl])))show(j.leads);
+  }catch(e){if(leads.length){$('#stale').hidden=false}$('#retry').hidden=false}
+}
+show(SAVED);
+/* The old app's records are never changed or deleted here. Keys are left out of the download. */
+try{
+  const old=(JSON.parse(localStorage.getItem('lwaos.v1'))||{}).leads||[];
+  if(old.some(l=>(l.payments||[]).length||l.notes||l.stage>1)){
+    $('#old').hidden=false;
+    $('#oldget').onclick=()=>{const a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify({leads:old},null,1)],{type:'application/json'}));a.href=u;a.download='agency-backup-old-app.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),5000)};
+  }
+}catch(e){}
+$('#retry').onclick=load;load();
+</script>
+</body>
+</html>
