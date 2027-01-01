@@ -534,6 +534,120 @@
     "honest": true,
     "doneAt": "2026-12-30"
    }
+  },
+  {
+   "v": 2,
+   "id": "txstarroofingandgutters",
+   "name": "Tx Star Roofing & Gutters",
+   "trade": "roofing",
+   "city": "Mineral Wells, TX",
+   "hoods": "Mineral Wells",
+   "address": "",
+   "phone": "(940) 745-7828",
+   "email": "",
+   "stage": 1,
+   "source": "auto",
+   "fee": 200,
+   "retainer": 50,
+   "payments": [],
+   "previewUrl": "https://commandcenter12.github.io/site-previews/tx-star-roofing-and-gutters/",
+   "notes": "",
+   "added": "2027-01-01",
+   "pick": "",
+   "layout": "A",
+   "built": 14,
+   "site": {
+    "photos": "3,7,1"
+   },
+   "research": {
+    "site": "none",
+    "google": true,
+    "listing": true,
+    "services": "Roof replacement\nRoof damage repair\nGutters",
+    "themes": "Shows up and finishes on time\nCareful, good quality work\nEasy to work with",
+    "noReviews": false,
+    "hours": "Mon to Fri, 8 AM to 5 PM",
+    "rating": "5.0",
+    "count": "13",
+    "honest": true,
+    "doneAt": "2027-01-01"
+   }
+  },
+  {
+   "v": 2,
+   "id": "reselectric",
+   "name": "RES Electric",
+   "trade": "electrical",
+   "city": "Paris, TX",
+   "hoods": "Paris",
+   "address": "2107 TX-24, Paris, TX 75462",
+   "phone": "(903) 495-9883",
+   "email": "",
+   "stage": 1,
+   "source": "auto",
+   "fee": 200,
+   "retainer": 50,
+   "payments": [],
+   "previewUrl": "https://commandcenter12.github.io/site-previews/res-electric/",
+   "notes": "",
+   "added": "2027-01-01",
+   "pick": "",
+   "layout": "C",
+   "built": 15,
+   "site": {
+    "photos": "0,1,3"
+   },
+   "research": {
+    "site": "none",
+    "google": true,
+    "listing": true,
+    "services": "New home wiring\nRemodel wiring\nElectrical repairs\nLED lighting installs | For commercial buildings\nCommercial electrical service",
+    "themes": "Trustworthy and dependable\nProfessional, quality electrical work",
+    "noReviews": false,
+    "hours": "Mon to Fri, 7 AM to 6 PM",
+    "rating": "5.0",
+    "count": "13",
+    "honest": true,
+    "doneAt": "2027-01-01"
+   }
+  },
+  {
+   "v": 2,
+   "id": "moseleyelectric",
+   "name": "Moseley Electric",
+   "trade": "electrical",
+   "city": "Kerrville, TX",
+   "hoods": "Kerrville",
+   "address": "101 Quail Valley Dr, Kerrville, TX 78028",
+   "phone": "(830) 928-5015",
+   "email": "",
+   "stage": 1,
+   "source": "auto",
+   "fee": 200,
+   "retainer": 50,
+   "payments": [],
+   "previewUrl": "https://commandcenter12.github.io/site-previews/moseley-electric/",
+   "notes": "",
+   "added": "2027-01-01",
+   "pick": "",
+   "layout": "B",
+   "built": 16,
+   "site": {
+    "photos": "5,2,8"
+   },
+   "research": {
+    "site": "none",
+    "google": true,
+    "listing": true,
+    "services": "Electrical wiring\nLight fixture installation\nLight switch repair\nBreaker replacement\nFan installation\nElectrical inspection",
+    "themes": "Arrives on time\nPolite and professional\nReasonable prices",
+    "noReviews": false,
+    "hours": "Mon to Fri, 8 AM to 5 PM",
+    "rating": "4.9",
+    "count": "117",
+    "honest": true,
+    "doneAt": "2027-01-01"
+   }
   }
  ]
 }
