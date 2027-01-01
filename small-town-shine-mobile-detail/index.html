@@ -59,7 +59,7 @@ section{padding:80px 0;border-top:1px solid var(--line)}
 .proof{display:grid;grid-template-columns:1fr 1.5fr;gap:56px;align-items:start}
 .big{font-size:64px;font-weight:600;letter-spacing:-.045em;line-height:1;margin-top:28px}
 .says{list-style:none;padding:0;font-size:22px;letter-spacing:-.01em;line-height:1.35}.says li{padding:16px 0;border-top:1px solid var(--line)}.says li:first-child{border-top:0;padding-top:0}
-.cards{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:16px}.card footer{all:unset;display:block;color:var(--mute);font-size:16px;margin-top:auto}
+.cards{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:26px}.card p{font-size:19px;line-height:1.45;letter-spacing:-.01em}.who{display:flex;align-items:center;gap:14px;margin-top:auto}.who i{flex:none;width:46px;height:46px;border-radius:50%;background:var(--accent);color:#fff;font-style:normal;font-weight:600;font-size:16px;display:grid;place-items:center}.who b{display:block;font-weight:600;line-height:1.3}.who span{color:var(--mute);font-size:16px}
 .q{display:grid;grid-template-columns:1fr 1.25fr;gap:64px;align-items:start}
 dl{margin:28px 0 14px}dl div{padding:14px 0;border-top:1px solid var(--line)}dt{color:var(--mute);font-size:16px}
 .mapcard{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden}.mapcard iframe{display:block;border:0;width:100%;height:300px}.mapcard .in{display:flex;align-items:center;gap:16px;padding:18px 22px}.mapcard svg{flex:none;color:var(--accent)}.mapcard b{display:block;font-weight:600}
@@ -108,7 +108,9 @@ dialog{margin:auto;border:0;border-radius:20px;background:var(--card);color:var(
 <section id="reviews"><div class="w proof">
 <div><h2>What reviews mention</h2><p class="big">5.0</p><p class="mute" style="margin-top:8px">from 23 Google reviews</p></div>
 <!-- Short summaries of real Google reviews, not quotes --><ul class="says"><li>Shows up on time or early</li><li>Thorough work on the inside and outside</li><li>Easy to schedule and fair pricing</li></ul>
-
+<!-- SAMPLE REVIEWS: invented text and obviously made-up names, to show the layout. REPLACE ALL WITH REAL, APPROVED CUSTOMER QUOTES
+     BEFORE LAUNCH. Keep the "Sample review" line until then. They disappear when PREVIEW_MODE is false. -->
+<div class="cards" data-preview><!-- SAMPLE --><div class="card"><p>They called me back the same day, showed up when they said they would and did a careful job.</p><div class="who"><i aria-hidden="true">JS</i><div><b>Jane Sample</b><span>Sample review</span></div></div></div><!-- SAMPLE --><div class="card"><p>Easy to talk to, clear about the price and everything was left clean at the end.</p><div class="who"><i aria-hidden="true">JE</i><div><b>John Example</b><span>Sample review</span></div></div></div><!-- SAMPLE --><div class="card"><p>I would call them again. They explained what needed doing before they started.</p><div class="who"><i aria-hidden="true">PP</i><div><b>Pat Placeholder</b><span>Sample review</span></div></div></div></div>
 </div></section>
 
 <section id="map"><div class="w q">
