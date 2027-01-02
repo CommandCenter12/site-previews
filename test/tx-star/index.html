@@ -161,6 +161,11 @@ html:not(.anim) .knock,html:not(.anim) .under{display:none}.anim .stage{height:3
 @media(min-width:861px){.r-gut .pop{-webkit-mask-image:linear-gradient(90deg,transparent 40%,#000 62%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent 40%,#000 62%,#000 88%,transparent)}}
 @media(max-width:1100px) and (min-width:861px){.row .pop{height:118%}.row h3{font-size:clamp(60px,9vw,110px)}}
 @media(max-width:860px){.row .in{grid-template-areas:"h h" "p a"!important}.row .in{min-height:300px;align-content:end;padding:150px 20px 26px;position:relative}.row .pop,.r-two .pop,.r-gut .pop{right:-6px;top:0;bottom:auto;height:190px;opacity:1;transform:none;-webkit-mask-image:linear-gradient(#000 74%,transparent 98%),linear-gradient(90deg,transparent,#000 14%);-webkit-mask-composite:source-in;mask-image:linear-gradient(#000 74%,transparent 98%),linear-gradient(90deg,transparent,#000 14%);mask-composite:intersect}.row{overflow:clip}}
+
+#work{padding:120px 0}.wh{display:flex;justify-content:space-between;align-items:end;gap:20px 40px;flex-wrap:wrap;margin-bottom:48px}.wh p{font-size:19px;max-width:20em}
+.posts{display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start;justify-content:center}.post{width:500px;max-width:100%;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}.post iframe{display:block;border:0;margin:0 auto}
+@media(max-width:860px){#work{padding:76px 0}.wh{margin-bottom:28px}}
+@media(max-width:640px){.post{width:350px;max-width:none;flex:none}}
 </style>
 </head>
 <body>
@@ -189,6 +194,11 @@ html:not(.anim) .knock,html:not(.anim) .under{display:none}.anim .stage{height:3
 <section id="services"><div class="w"><h2>What do you need done?</h2></div>
 <!-- SAMPLE WORDING: the owner must confirm each service and scope before launch -->
 <div class="rows3"><article class="row r-fix"><img class="cut pop" loading="lazy" src="fix.webp" srcset="fix-m.webp 760w, fix.webp 1500w" sizes="(max-width:860px) 380px, 700px" width="1500" height="1000" alt=""><div class="in"><p>Fix the damaged part before it spreads. Typically covers checking the damage, replacing what's broken and looking over the area around it.</p><h3>Repair</h3><button class="ask" data-service="Roof damage repair" aria-label="Ask about roof damage repair"><svg viewBox="0 0 48 48" width="56" height="56" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M6 24h35M27 9l15 15-15 15"/></svg></button></div></article><article class="row r-two"><img class="cut pop" loading="lazy" src="crew.webp" srcset="crew-m.webp 760w, crew.webp 1500w" sizes="(max-width:860px) 380px, 700px" width="1500" height="1000" alt=""><div class="in"><p>A new roof when the old one is worn out. Typically covers removing the old roof, checking the surface below, putting on the new one and cleaning up.</p><h3>Replace</h3><button class="ask" data-service="Roof replacement" aria-label="Ask about roof replacement"><svg viewBox="0 0 48 48" width="56" height="56" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M6 24h35M27 9l15 15-15 15"/></svg></button></div></article><article class="row r-gut"><img class="cut pop" loading="lazy" src="gut.webp" srcset="gut-m.webp 760w, gut.webp 1500w" sizes="(max-width:860px) 380px, 700px" width="1500" height="1000" alt=""><div class="in"><p>Move rainwater away from your house. Typically covers measuring the roofline, fitting gutters and downspouts, and checking that water drains.</p><h3>Gutters</h3><button class="ask" data-service="Gutters" aria-label="Ask about gutters"><svg viewBox="0 0 48 48" width="56" height="56" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M6 24h35M27 9l15 15-15 15"/></svg></button></div></article></div></section>
+
+<section id="work"><div class="w"><div class="wh"><h2>Recent work</h2><p>Real Tx Star jobs, straight from <a href="https://www.facebook.com/people/Tx-Star-Roofing-Gutters-LLC/61568730896543/" target="_blank" rel="noopener">their Facebook page</a>.</p></div>
+<!-- Facebook's own post embeds. Facebook hosts these, nothing is copied. If the owner deletes a post it disappears here too. -->
+<div class="posts"><div class="post" data-fb="122165405912624363" data-h="742,652" data-t="New shingle roof by Tx Star"></div><div class="post" data-fb="122144854532624363" data-h="700,596" data-t="Metal awning in downtown Mineral Wells by Tx Star"></div></div>
+</div></section>
 
 <section id="reviews"><div class="w proof">
 <div><h2>What reviews mention</h2><p class="big">5.0</p><p class="mute" style="margin-top:8px">from 13 Google reviews</p></div>
@@ -230,7 +240,7 @@ html:not(.anim) .knock,html:not(.anim) .under{display:none}.anim .stage{height:3
 <div id="tip" role="status" hidden></div>
 
 <!-- SAMPLE LEGAL TEXT: the owner should have these reviewed before launch -->
-<dialog id="privacy" aria-labelledby="h-privacy"><div class="dh"><h2 id="h-privacy">Privacy Policy</h2><button class="plain" data-close>Close</button></div><div class="t"><p>When you send the quote form, we receive your name, phone number, service, address or ZIP and notes. We use them to reply to your request and plan the work.</p><p>We do not sell your details, and we do not share your phone number or text consent with others for their marketing.</p><p>Google provides the map and receives standard technical data such as your IP address.</p><p>To see, correct or delete your details, <span class="how"></span>.</p></div></dialog>
+<dialog id="privacy" aria-labelledby="h-privacy"><div class="dh"><h2 id="h-privacy">Privacy Policy</h2><button class="plain" data-close>Close</button></div><div class="t"><p>When you send the quote form, we receive your name, phone number, service, address or ZIP and notes. We use them to reply to your request and plan the work.</p><p>We do not sell your details, and we do not share your phone number or text consent with others for their marketing.</p><p>Google provides the map and Facebook provides the recent work posts. Both receive standard technical data such as your IP address, and Facebook may use cookies.</p><p>To see, correct or delete your details, <span class="how"></span>.</p></div></dialog>
 <dialog id="terms" aria-labelledby="h-terms"><div class="dh"><h2 id="h-terms">Terms of Use</h2><button class="plain" data-close>Close</button></div><div class="t"><p>This website gives general information about our services. Sending a request does not create a contract.</p><p>Prices, scope and timing are only agreed in a written estimate accepted by both sides.</p></div></dialog>
 <dialog id="access" aria-labelledby="h-access"><div class="dh"><h2 id="h-access">Accessibility</h2><button class="plain" data-close>Close</button></div><div class="t"><p>We want everyone to be able to use this website, including people using a keyboard or a screen reader.</p><p>If something doesn't work for you, <span class="how"></span>, and we will help you another way.</p></div></dialog>
 <script>
@@ -298,6 +308,13 @@ $('#form').addEventListener('submit',async e=>{
   b.disabled=false;b.textContent='Send request';
 });
 
+
+/* Recent work: loads Facebook's post embed when the section gets close */
+{const load=p=>{const w=innerWidth<=640?350:500,h=p.dataset.h.split(',')[w===350?1:0],f=document.createElement('iframe');
+  f.title=p.dataset.t;f.width=w;f.height=h;f.scrolling='no';f.allow='encrypted-media; picture-in-picture; web-share';
+  f.src='https://www.facebook.com/plugins/post.php?href='+encodeURIComponent('https://www.facebook.com/photo/?fbid='+p.dataset.fb)+'&show_text=true&width='+w;p.append(f)};
+const io=new IntersectionObserver(x=>x.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);load(e.target)}}),{rootMargin:'900px'});
+$$('.post').forEach(p=>{p.style.minHeight=p.dataset.h.split(',')[innerWidth<=640?1:0]+'px';io.observe(p)})}
 /* Scroll animation. Skipped for people who turn motion off; the page is complete without it. */
 (()=>{
   const R=document.documentElement,bar=$('.top'),size=()=>R.style.setProperty('--top',bar.offsetHeight+'px');size();addEventListener('resize',size);
